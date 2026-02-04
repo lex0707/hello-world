@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run OTF Fetcher",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/fetcher/otf_fetcher.py",
+      "envFile": "${workspaceFolder}/docker/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run OTF API Server",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["otf_api_server:app", "--reload", "--port", "8484"],
+      "cwd": "${workspaceFolder}/api",
+      "envFile": "${workspaceFolder}/docker/.env",
+      "console": "integratedTerminal"
+    }
+  ]
+}

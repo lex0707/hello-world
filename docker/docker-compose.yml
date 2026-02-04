@@ -1,0 +1,94 @@
+version: "3.8"
+
+# Orangetheory Fitness Dashboard - Synology NAS Docker Stack
+# Deploy: cd docker && docker-compose up -d
+
+services:
+  # ── PostgreSQL Database ──────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: otf-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-otf_data}
+      POSTGRES_USER: ${DB_USER:-otf}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-otf} -d ${DB_NAME:-otf_data}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── REST API (serves data to Home Assistant) ─────────────────
+  otf-api:
+    build:
+      context: ../api
+      dockerfile: Dockerfile
+    container_name: otf-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-otf_data}
+      DB_USER: ${DB_USER:-otf}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${API_PORT:-8484}:8484"
+
+  # ── OTF Data Fetcher (runs on schedule) ──────────────────────
+  otf-fetcher:
+    build:
+      context: ../fetcher
+      dockerfile: Dockerfile
+    container_name: otf-fetcher
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-otf_data}
+      DB_USER: ${DB_USER:-otf}
+      DB_PASSWORD: ${DB_PASSWORD}
+      OTF_EMAIL: ${OTF_EMAIL:?Set OTF_EMAIL in .env}
+      OTF_PASSWORD: ${OTF_PASSWORD:?Set OTF_PASSWORD in .env}
+      LOOKBACK_DAYS: ${LOOKBACK_DAYS:-7}
+    # The fetcher runs once and exits. The cron scheduler restarts it daily.
+    profiles:
+      - fetch
+
+  # ── Cron Scheduler (triggers fetcher daily at 11:30 AM) ──────
+  otf-cron:
+    image: docker:24-cli
+    container_name: otf-cron
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        echo "OTF Cron Scheduler started"
+        while true; do
+          current_hour=$$(date +%H)
+          current_min=$$(date +%M)
+          if [ "$$current_hour" = "11" ] && [ "$$current_min" = "30" ]; then
+            echo "$$(date): Triggering OTF data fetch..."
+            docker start otf-fetcher 2>/dev/null || echo "Fetcher not found, running compose..."
+            sleep 60
+          fi
+          sleep 30
+        done
+
+volumes:
+  pgdata:
+    driver: local

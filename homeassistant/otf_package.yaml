@@ -1,0 +1,193 @@
+# Orangetheory Fitness - Home Assistant Package
+#
+# Place this file in: /config/packages/otf_package.yaml
+# Ensure packages are enabled in configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Update NAS_IP below to your Synology NAS IP address.
+
+homeassistant:
+  customize:
+    sensor.otf_latest_calories:
+      icon: mdi:fire
+    sensor.otf_latest_splats:
+      icon: mdi:heart-pulse
+    sensor.otf_latest_avg_hr:
+      icon: mdi:heart
+    sensor.otf_weekly_workouts:
+      icon: mdi:calendar-check
+    sensor.otf_lifetime_classes:
+      icon: mdi:trophy
+
+# ── REST Sensors (pull from OTF API on Synology NAS) ──────────
+rest:
+  # Latest workout data - updates every 5 minutes
+  - resource: http://NAS_IP:8484/api/latest-workout
+    scan_interval: 300
+    sensor:
+      - name: "OTF Latest Calories"
+        unique_id: otf_latest_calories
+        value_template: "{{ value_json.total_calories | default(0) }}"
+        unit_of_measurement: "kcal"
+        json_attributes:
+          - class_date
+          - class_time
+          - studio_name
+          - coach_name
+          - class_type
+          - total_splat_points
+          - avg_hr
+          - max_hr
+          - avg_percent_hr
+          - max_percent_hr
+          - tread_distance_miles
+          - rower_distance_meters
+
+      - name: "OTF Latest Splats"
+        unique_id: otf_latest_splats
+        value_template: "{{ value_json.total_splat_points | default(0) }}"
+        unit_of_measurement: "pts"
+
+      - name: "OTF Latest Avg HR"
+        unique_id: otf_latest_avg_hr
+        value_template: "{{ value_json.avg_hr | default(0) }}"
+        unit_of_measurement: "bpm"
+
+      - name: "OTF Latest Max HR"
+        unique_id: otf_latest_max_hr
+        value_template: "{{ value_json.max_hr | default(0) }}"
+        unit_of_measurement: "bpm"
+
+      - name: "OTF Latest Class Date"
+        unique_id: otf_latest_class_date
+        value_template: "{{ value_json.class_date | default('unknown') }}"
+
+      - name: "OTF Latest Studio"
+        unique_id: otf_latest_studio
+        value_template: "{{ value_json.studio_name | default('unknown') }}"
+
+      - name: "OTF Latest Coach"
+        unique_id: otf_latest_coach
+        value_template: "{{ value_json.coach_name | default('unknown') }}"
+
+      - name: "OTF Latest Tread Miles"
+        unique_id: otf_latest_tread_miles
+        value_template: "{{ value_json.tread_distance_miles | default(0) }}"
+        unit_of_measurement: "mi"
+
+      - name: "OTF Latest Rower Meters"
+        unique_id: otf_latest_rower_meters
+        value_template: "{{ value_json.rower_distance_meters | default(0) }}"
+        unit_of_measurement: "m"
+
+  # Zone breakdown for the latest workout
+  - resource: http://NAS_IP:8484/api/zone-breakdown
+    scan_interval: 300
+    sensor:
+      - name: "OTF Zone 1 Minutes"
+        unique_id: otf_zone_1_min
+        value_template: "{{ value_json.zone_1_minutes | default(0) }}"
+        unit_of_measurement: "min"
+
+      - name: "OTF Zone 2 Minutes"
+        unique_id: otf_zone_2_min
+        value_template: "{{ value_json.zone_2_minutes | default(0) }}"
+        unit_of_measurement: "min"
+
+      - name: "OTF Zone 3 Minutes"
+        unique_id: otf_zone_3_min
+        value_template: "{{ value_json.zone_3_minutes | default(0) }}"
+        unit_of_measurement: "min"
+
+      - name: "OTF Zone 4 Minutes"
+        unique_id: otf_zone_4_min
+        value_template: "{{ value_json.zone_4_minutes | default(0) }}"
+        unit_of_measurement: "min"
+
+      - name: "OTF Zone 5 Minutes"
+        unique_id: otf_zone_5_min
+        value_template: "{{ value_json.zone_5_minutes | default(0) }}"
+        unit_of_measurement: "min"
+
+  # Weekly aggregate stats
+  - resource: http://NAS_IP:8484/api/weekly-stats
+    scan_interval: 300
+    sensor:
+      - name: "OTF Weekly Workouts"
+        unique_id: otf_weekly_workouts
+        value_template: "{{ value_json.workouts_count | default(0) }}"
+
+      - name: "OTF Weekly Calories"
+        unique_id: otf_weekly_calories
+        value_template: "{{ value_json.total_calories | default(0) }}"
+        unit_of_measurement: "kcal"
+
+      - name: "OTF Weekly Splats"
+        unique_id: otf_weekly_splats
+        value_template: "{{ value_json.total_splats | default(0) }}"
+        unit_of_measurement: "pts"
+
+      - name: "OTF Weekly Avg HR"
+        unique_id: otf_weekly_avg_hr
+        value_template: "{{ value_json.avg_heart_rate | default(0) | round(0) }}"
+        unit_of_measurement: "bpm"
+
+  # Lifetime stats
+  - resource: http://NAS_IP:8484/api/lifetime-stats
+    scan_interval: 3600
+    sensor:
+      - name: "OTF Lifetime Classes"
+        unique_id: otf_lifetime_classes
+        value_template: "{{ value_json.total_classes_attended | default(0) }}"
+
+      - name: "OTF Lifetime Calories"
+        unique_id: otf_lifetime_calories
+        value_template: "{{ value_json.total_calories_burned | default(0) }}"
+        unit_of_measurement: "kcal"
+
+      - name: "OTF Lifetime Splats"
+        unique_id: otf_lifetime_splats
+        value_template: "{{ value_json.total_splat_points | default(0) }}"
+        unit_of_measurement: "pts"
+
+      - name: "OTF Avg Calories Per Class"
+        unique_id: otf_avg_cal_per_class
+        value_template: "{{ value_json.avg_calories_per_class | default(0) | round(0) }}"
+        unit_of_measurement: "kcal"
+
+# ── Template Sensors (derived values) ─────────────────────────
+template:
+  - sensor:
+      - name: "OTF Total Zone Minutes"
+        unique_id: otf_total_zone_min
+        unit_of_measurement: "min"
+        state: >
+          {{ (states('sensor.otf_zone_1_min') | int(0)) +
+             (states('sensor.otf_zone_2_min') | int(0)) +
+             (states('sensor.otf_zone_3_min') | int(0)) +
+             (states('sensor.otf_zone_4_min') | int(0)) +
+             (states('sensor.otf_zone_5_min') | int(0)) }}
+
+      - name: "OTF Zone 5 Percent"
+        unique_id: otf_zone_5_pct
+        unit_of_measurement: "%"
+        state: >
+          {% set total = states('sensor.otf_total_zone_min') | int(1) %}
+          {{ ((states('sensor.otf_zone_5_min') | int(0)) / total * 100) | round(1) }}
+
+# ── Automation: Force refresh after daily fetch at 11:35 AM ───
+automation:
+  - alias: "OTF Refresh Sensors After Fetch"
+    id: otf_refresh_after_fetch
+    trigger:
+      - platform: time
+        at: "11:35:00"
+    action:
+      - service: homeassistant.update_entity
+        target:
+          entity_id:
+            - sensor.otf_latest_calories
+            - sensor.otf_zone_1_min
+            - sensor.otf_weekly_workouts
+            - sensor.otf_lifetime_classes
