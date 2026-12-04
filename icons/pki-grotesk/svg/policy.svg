@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs><mask id="pki-g-policy-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><path d="M5 11h5M5 15h5" fill="none" stroke="black" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M17 10.5l6 2.2v3.6c0 3.2-2.4 5.3-6 6.7-3.6-1.4-6-3.5-6-6.7v-3.6z" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs>
+  <g mask="url(#pki-g-policy-m0)">
+    <path d="M2 2h8l4 4v16H2z" fill="#0a0a0a"/>
+  </g>
+  <path d="M17 10.5l6 2.2v3.6c0 3.2-2.4 5.3-6 6.7-3.6-1.4-6-3.5-6-6.7v-3.6z" fill="#0a0a0a"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs><mask id="pki-g-app-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white"/><path d="M2 8.5h20" fill="none" stroke="black" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M5.5 4.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM9 4.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" fill="black"/><path d="M8 14.5l2.7 2.7 5.3-5.8" fill="none" stroke="black" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs>
+  <g mask="url(#pki-g-app-m0)">
+    <path d="M2 3h20v18H2z" fill="#0a0a0a"/>
+  </g>
+</svg>
