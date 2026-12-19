@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs><mask id="hand-ok-m0" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="white"/><path d="M12 12.5V3M15.75 12.5V4.5" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></mask><mask id="hand-ok-m1" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="white"/><path d="M5.9 9.6L8.1 9.6L9.6 11.1L9.6 13.3L8.1 14.8L5.9 14.8L4.4 13.3L4.4 11.1z" fill="black"/><path d="M12.2 10 12.2 14.4" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs>
+  <g mask="url(#hand-ok-m0)">
+    <path d="M4.5 11.0L19.5 11.0L19.5 20L17 23L7 23L4.5 20z" fill="#0a0a0a"/>
+    <path d="M8.25 11.5L8.25 3.5L12.0 3.5L12.0 11.5z" fill="#0a0a0a"/>
+    <path d="M12.0 11.5L12.0 2.0L15.75 2.0L15.75 11.5z" fill="#0a0a0a"/>
+    <path d="M15.75 11.5L15.75 5.0L19.5 5.0L19.5 11.5z" fill="#0a0a0a"/>
+  </g>
+  <g mask="url(#hand-ok-m1)">
+    <path d="M4.8 7.0L9.2 7.0L12.2 10.0L12.2 14.4L9.2 17.4L4.8 17.4L1.8 14.4L1.8 10.0z" fill="#0a0a0a"/>
+  </g>
+</svg>

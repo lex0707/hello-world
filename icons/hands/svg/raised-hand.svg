@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs><mask id="hand-raised-hand-m0" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="white"/><path d="M8.25 12.5V2.0" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M12.0 12.5V2.0" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M15.75 12.5V4.5" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs>
+  <g mask="url(#hand-raised-hand-m0)">
+    <path d="M4.5 11.0L19.5 11.0L19.5 20L17 23L7 23L4.5 20z" fill="#0a0a0a"/>
+    <path d="M4.5 11.5L4.5 2.5L8.25 2.5L8.25 11.5z" fill="#0a0a0a"/>
+    <path d="M8.25 11.5L8.25 1.0L12.0 1.0L12.0 11.5z" fill="#0a0a0a"/>
+    <path d="M12.0 11.5L12.0 2.5L15.75 2.5L15.75 11.5z" fill="#0a0a0a"/>
+    <path d="M15.75 11.5L15.75 5.0L19.5 5.0L19.5 11.5z" fill="#0a0a0a"/>
+  </g>
+  <path d="M3.5 17.1L-0.3 11.7L2.7 9.5L6.5 14.9z" fill="#0a0a0a"/>
+</svg>

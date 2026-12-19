@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs><mask id="hand-peace-m0" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="white"/><path d="M8.25 12.5L7.95 2.0" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M12.0 12.5L12.8 8.0" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M15.75 12.5V8.0" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></mask><mask id="hand-peace-m1" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32"><rect x="-4" y="-4" width="32" height="32" fill="white"/><path d="M4.5 9V12" fill="none" stroke="black" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs>
+  <g mask="url(#hand-peace-m0)">
+    <path d="M4.5 11.0L19.5 11.0L19.5 20L17 23L7 23L4.5 20z" fill="#0a0a0a"/>
+    <path d="M4.5 11.5L2.3 2.5L6.05 2.5L8.25 11.5z" fill="#0a0a0a"/>
+    <path d="M8.25 11.5L9.85 1.0L13.6 1.0L12.0 11.5z" fill="#0a0a0a"/>
+    <path d="M12.0 11.5L12.0 8.5L15.75 8.5L15.75 11.5z" fill="#0a0a0a"/>
+    <path d="M15.75 11.5L15.75 8.5L19.5 8.5L19.5 11.5z" fill="#0a0a0a"/>
+  </g>
+  <g mask="url(#hand-peace-m1)">
+    <path d="M4.5 18.5L1.6 15.6L1.6 11.6L4.5 9.4z" fill="#0a0a0a"/>
+  </g>
+</svg>
