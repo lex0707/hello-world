@@ -137,21 +137,24 @@ ICONS = {
         cutstroke("M8.25 12.5 7.4 2.5M15.75 12.5l.85-10"),
         cutstroke("M12 12.5V1", 1.6),
     ] + THUMB_OUT,
+    # Side view: index leans in from the top, thumb hooks up from below,
+    # the two tips meet and leave a triangular opening against the palm.
     "pinch": [
-        fill(PALM),
-        fill(poly((4.5, 11.5), (1.4, 4.2), (4.6, 2.8), (8.25, 11.5))),
+        fill(poly((7, 11), (19.5, 11), (19.5, 20), (17, 23), (9.5, 23), (7, 20))),
         fill(finger(1, STUB)), fill(finger(2, STUB)), fill(finger(3, STUB)),
-        cutstroke("M8.25 12.5V8M12 12.5V8M15.75 12.5V8"),
-        fill(poly((3.0, 17.0), (-0.4, 7.4), (3.2, 5.2), (6.8, 15.4))),
-        cut(poly((2.8, 6.2), (5.4, 12.0), (1.3, 9.4))),
+        cutstroke("M12 12.5V8M15.75 12.5V8"),
+        fill(poly((7, 12.5), (4.0, 2.6), (7.4, 2.0), (10.6, 12.5))),
+        fill(poly((7, 22.5), (0.6, 18.8), (0.6, 6.4), (5.2, 4.0), (6.6, 6.8), (3.6, 8.3), (3.6, 16.8), (7, 18.8))),
     ],
+    # Index straight up, middle finger lying across it; the middle's edges are
+    # knocked through the index so it reads as being in front.
     "fingers-crossed": [
         fill(PALM),
+        fill(finger(0, 1.5)),
         fill(finger(2, STUB)), fill(finger(3, STUB)),
         cutstroke("M12 12.5V8M15.75 12.5V8"),
-        fill(poly((8.25, 11.5), (6.0, 1.5), (9.4, 1.5), (12.0, 11.5))),
-        cutstroke("M4.5 11.5 8.6 2.4M8.25 11.5 12.0 2.4", 0.9),
-        fill(poly((4.5, 11.5), (8.6, 2.4), (12.0, 2.4), (8.25, 11.5))),
+        cutstroke("M8.25 11.5 3.0 2.6M12 11.5 6.0 1.4", 0.9),
+        fill(poly((8.25, 11.5), (3.0, 2.6), (6.0, 1.4), (12, 11.5))),
     ] + THUMB_FOLDED,
 }
 
